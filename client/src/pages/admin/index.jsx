@@ -1,0 +1,5 @@
+export { default as DashboardPage } from './DashboardPage'
+export { default as ManageOrdersPage } from './ManageOrdersPage'
+export { default as ManageUsersPage } from './ManageUsersPage'
+export { default as ManageProductsPage } from './ManageProductsPage'
+export { default as Chat } from './chatPage'

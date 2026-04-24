@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Plus, Search, Edit2, Trash2, UserCheck, UserX, Mail, Phone } from 'lucide-react';
 import Header from '../../components/layout/Header';
-import Footer from '../../components/layout/Footer';
 import Sidebar from '../../components/layout/Sidebar';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';

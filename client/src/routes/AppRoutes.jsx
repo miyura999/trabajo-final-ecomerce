@@ -1,20 +1,12 @@
-import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import LoginPage from '../pages/auth/LoginPage';
-import RegisterPage from '../pages/auth/RegisterPage';
-import ProductsPage from '../pages/products/ProductsPage';
-import ProductDetailPage from '../pages/products/ProductDetailPage';
-import CartPage from '../pages/cart/CartPage';
-import MyOrdersPage from '../pages/orders/MyOrdersPage';
-import OrderDetailPage from '../pages/orders/OrderDetailPage';
-import DashboardPage from '../pages/admin/DashboardPage';
-import ManageProductsPage from '../pages/admin/ManageProductsPage';
-import ManageOrdersPage from '../pages/admin/ManageOrdersPage';
-import ManageUsersPage from '../pages/admin/ManageUsersPage';
+import { CartPage } from '@/pages/cart'
+import { LoginPage, RegisterPage } from '@/pages/auth'
+import { MyOrdersPage, OrderDetailPage } from '@/pages/orders'
+import { ProductsPage, ProductDetailPage } from '@/pages/products'
+import { Chat, DashboardPage, ManageOrdersPage, ManageUsersPage, ManageProductsPage } from '@/pages/admin'
 import PrivateRoute from './PrivateRoute';
+import { PageNotFound } from '../components/layout'
 import AdminRoute from './AdminRoute';
-import Chat from '../pages/admin/chatPage';
-import PageNotFound from '../components/layout/PageNotFound';
 
 const AppRoutes = () => {
   return (
