@@ -1,18 +1,16 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, MapPin, Phone, Mail, Package, Truck, CreditCard, AlertCircle } from 'lucide-react';
-import Header from '../../components/layout/Header';
-import Footer from '../../components/layout/Footer';
-import Card from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import { OrderStatusTimeline } from '../../components/orders/OrderStatus';
+import { Footer, Header } from '@/components/layout'
+import { Card, Button } from '@/components/common';
+import { OrderStatusTimeline } from '@/components/orders';
 import { formatPrice, formatDate } from '../../utils/formatters';
 import axios from 'axios';
 
 const OrderDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  
+
   // ==================== ESTADO ====================
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -30,7 +28,7 @@ const OrderDetailPage = () => {
   // ==================== FUNCIONES DE API ====================
   const fetchOrderDetail = useCallback(async () => {
     if (!id) return;
-    
+
     try {
       setLoading(true);
       setError(null);
@@ -45,7 +43,7 @@ const OrderDetailPage = () => {
         date: orderData.createdAt,
         status: statusMap[orderData.estado] || orderData.estado,
         backendStatus: orderData.estado,
-        
+
         // Items del pedido
         items: orderData.items.map(item => ({
           id: item.productoId,
@@ -55,13 +53,13 @@ const OrderDetailPage = () => {
           subtotal: item.subtotal,
           image: item.imagenProducto || 'https://via.placeholder.com/300'
         })),
-        
+
         // Totales
         subtotal: orderData.total, // El total ya incluye todo
         shipping: 0, // Envío gratis
         tax: Math.round(orderData.total * 0.19), // IVA 19%
         total: orderData.total,
-        
+
         // Información del usuario
         customer: {
           id: orderData.usuario?._id,
@@ -69,7 +67,7 @@ const OrderDetailPage = () => {
           email: orderData.usuario?.email || '',
           phone: orderData.usuario?.telefono || orderData.telefono
         },
-        
+
         // Dirección de envío
         shippingAddress: {
           name: orderData.usuario?.nombre || 'Usuario',
@@ -79,16 +77,16 @@ const OrderDetailPage = () => {
           zipCode: orderData.direccionEnvio?.codigoPostal || '',
           phone: orderData.telefono
         },
-        
+
         // Información adicional
         paymentMethod: 'Tarjeta de Crédito', // Por defecto
-        trackingNumber: orderData.estado === 'enviando' || orderData.estado === 'entregado' 
-          ? `TRK${orderData._id.slice(-9).toUpperCase()}` 
+        trackingNumber: orderData.estado === 'enviando' || orderData.estado === 'entregado'
+          ? `TRK${orderData._id.slice(-9).toUpperCase()}`
           : null,
-        estimatedDelivery: orderData.estado === 'enviando' 
-          ? new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString() 
+        estimatedDelivery: orderData.estado === 'enviando'
+          ? new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString()
           : null,
-        
+
         // Datos originales
         rawOrder: orderData
       };
@@ -140,7 +138,7 @@ const OrderDetailPage = () => {
               Volver
             </button>
           </div>
-          
+
           <Card>
             <div className="text-center py-12">
               <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
@@ -200,7 +198,7 @@ const OrderDetailPage = () => {
             <ArrowLeft className="w-5 h-5" />
             Volver a Mis Pedidos
           </button>
-          
+
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h1 className="text-4xl font-bold text-gray-900 mb-2">
@@ -210,7 +208,7 @@ const OrderDetailPage = () => {
                 Realizado el {formatDate(order.date, 'long')}
               </p>
             </div>
-            
+
             <Button variant="outline" onClick={() => window.print()}>
               Descargar Factura
             </Button>
@@ -223,7 +221,7 @@ const OrderDetailPage = () => {
             Estado del Pedido
           </h2>
           <OrderStatusTimeline currentStatus={order.status} />
-          
+
           {order.trackingNumber && (
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
               <div className="flex items-center gap-3">
@@ -252,7 +250,7 @@ const OrderDetailPage = () => {
                 <Package className="w-6 h-6" />
                 Productos ({order.items.length})
               </h2>
-              
+
               <div className="space-y-4">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex gap-4 pb-4 border-b last:border-b-0">
@@ -266,7 +264,7 @@ const OrderDetailPage = () => {
                         }}
                       />
                     </div>
-                    
+
                     <div className="flex-1">
                       <h3 className="font-semibold text-gray-900 mb-1">
                         {item.name}
@@ -278,7 +276,7 @@ const OrderDetailPage = () => {
                         {formatPrice(item.price)} c/u
                       </p>
                     </div>
-                    
+
                     <div className="text-right">
                       <p className="text-sm text-gray-600 mb-1">Subtotal</p>
                       <p className="text-lg font-bold text-gray-900">
@@ -296,7 +294,7 @@ const OrderDetailPage = () => {
                 <MapPin className="w-6 h-6" />
                 Dirección de Envío
               </h2>
-              
+
               <div className="space-y-3">
                 <div>
                   <p className="font-semibold text-gray-900">
@@ -317,7 +315,7 @@ const OrderDetailPage = () => {
                     </p>
                   )}
                 </div>
-                
+
                 {order.shippingAddress.phone && (
                   <div className="flex items-center gap-2 text-gray-600 pt-3 border-t">
                     <Phone className="w-4 h-4" />
@@ -333,7 +331,7 @@ const OrderDetailPage = () => {
                 <Mail className="w-6 h-6" />
                 Información del Cliente
               </h2>
-              
+
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-gray-600">
                   <Mail className="w-4 h-4" />
@@ -354,7 +352,7 @@ const OrderDetailPage = () => {
                 <CreditCard className="w-6 h-6" />
                 Método de Pago
               </h2>
-              
+
               <div className="flex items-center gap-3">
                 <div className="bg-gray-100 rounded-lg p-3">
                   <span className="text-2xl">💳</span>
@@ -377,7 +375,7 @@ const OrderDetailPage = () => {
               <h2 className="text-2xl font-bold text-gray-900 mb-6">
                 Resumen del Pedido
               </h2>
-              
+
               <div className="space-y-4">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
@@ -385,7 +383,7 @@ const OrderDetailPage = () => {
                     {formatPrice(order.items.reduce((sum, item) => sum + item.subtotal, 0))}
                   </span>
                 </div>
-                
+
                 <div className="flex justify-between text-gray-600">
                   <span>Envío</span>
                   <span className="font-semibold">
@@ -396,7 +394,7 @@ const OrderDetailPage = () => {
                     )}
                   </span>
                 </div>
-                
+
                 <div className="pt-4 border-t">
                   <div className="flex justify-between items-center">
                     <span className="text-lg font-semibold text-gray-900">
@@ -408,7 +406,7 @@ const OrderDetailPage = () => {
                   </div>
                 </div>
               </div>
-              
+
               {/* Acciones */}
               <div className="mt-6 space-y-3">
                 {order.trackingNumber && (
@@ -416,15 +414,15 @@ const OrderDetailPage = () => {
                     Rastrear Pedido
                   </Button>
                 )}
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   fullWidth
                   onClick={() => window.location.href = 'mailto:soporte@techstore.com'}
                 >
                   Contactar Soporte
                 </Button>
               </div>
-              
+
               {/* Ayuda */}
               <div className="mt-6 pt-6 border-t">
                 <p className="text-sm font-semibold text-gray-700 mb-2">
@@ -433,7 +431,7 @@ const OrderDetailPage = () => {
                 <div className="space-y-2 text-sm text-gray-600">
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4" />
-                    <a 
+                    <a
                       href="mailto:soporte@techstore.com"
                       className="hover:text-indigo-600 transition"
                     >
@@ -442,7 +440,7 @@ const OrderDetailPage = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <Phone className="w-4 h-4" />
-                    <a 
+                    <a
                       href="tel:+573001234567"
                       className="hover:text-indigo-600 transition"
                     >
